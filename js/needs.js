@@ -273,7 +273,10 @@ const NeedsManager = {
     const totalVolunteersNeeded = this.needs.reduce((sum, n) => sum + (n.volunteersNeeded || 0), 0);
     const totalVolunteersAssigned = this.needs.reduce((sum, n) => sum + (n.volunteersAssigned || 0), 0);
 
-    return { total, critical, active, totalAffected, totalVolunteersNeeded, totalVolunteersAssigned };
+    const locations = new Set(this.needs
+      .map(need => (need.location || '').trim().toLowerCase())
+      .filter(Boolean)).size;
+    return { total, critical, active, totalAffected, totalVolunteersNeeded, totalVolunteersAssigned, locations };
   },
 
   getCategoryBreakdown() {

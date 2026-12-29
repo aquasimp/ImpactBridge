@@ -1,16 +1,20 @@
 # ImpactBridge
 
-Client-side disaster-relief and volunteer coordination prototype created for Google Solution Challenge 2026. It pairs community needs with volunteer skill records in the browser, parses pasted field reports, and renders interactive maps and dashboards without requiring a backend server.
+Match sample relief requests to volunteers and see where needs are concentrated on a map. This Google Solution Challenge prototype stores records in your browser.
+
+**Try it with sample data.** Open the needs board, add a request, then check its location on the map. The count uses distinct location names across recorded needs. Clearing site data resets the local demo.
+
+[Matching logic](js/volunteer.js) · [Map](js/map.js) · [Browser tests](tests/impactbridge.spec.ts)
 
 ## Quick start
 
 Serve the repository root over HTTP:
 
 ```bash
-python -m http.server 3000
+python -m http.server 3000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:3000`. All sample needs, volunteers, and activity entries load locally from `localStorage`.
+Open [the local dashboard](http://127.0.0.1:3000/#dashboard). All sample needs, volunteers, and activity entries load locally from `localStorage`.
 
 To run the Playwright suite (`playwright.config.ts` starts a static server on port 8080):
 
@@ -27,11 +31,10 @@ npm test
 - **Additional views:** `js/analytics.js`, `js/dashboard.js`, and `js/tracker.js` provide simulated `#analytics`, `#dashboard`, and `#tracker` panels.
 - **Optional sync:** `js/firebase-config.js` holds placeholder Firebase settings with `LIVE_MODE: false`.
 
-## Known limitations
+## Demo boundaries
 
-- **Simulated data and offline AI fallback:** Contacts, needs, volunteers, and `#tracker` / `#analytics` / `#dashboard` metrics are seeded client-side in `localStorage`. When no Gemini API key is set in `js/gemini.js`, `buildLocalResponse()` returns template-based summaries; any key placed in browser JS is exposed to every visitor.
-- **Hardcoded stats:** The map summary card in `js/map.js` hardcodes `12` for "States Covered".
-- **XSS and frontend hardening:** Although `js/gemini.js` escapes chat output via `GeminiAI.escapeHtml`, other `innerHTML` render paths in `js/activity.js`, `js/needs.js`, `js/volunteer.js`, `js/map.js`, and `js/app.js` interpolate strings without escaping. CDN scripts in `index.html` also lack Subresource Integrity (`integrity`) attributes, and several views re-bind listeners on re-render.
-- **Maintenance:** Four Dependabot branches are currently open against `main` (`actions/checkout`, `actions/setup-node`, `@playwright/test`, `serve`).
+Use the seeded examples only. Needs, contacts, volunteer profiles and activity are local samples. The dashboard does not dispatch volunteers. A template generates summaries when Gemini is unavailable.
 
-Licensed under the [MIT License](LICENSE).
+Some views render input as HTML, and client-side configuration is visible to visitors. Keep personal information and API keys out of the browser demo. Maps and external libraries require a network connection.
+
+[GitHub Actions](.github/workflows/ci.yml) · [MIT license](LICENSE)

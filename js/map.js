@@ -266,8 +266,8 @@ const MapModule = {
           <div style="font-size:10px;color:var(--text-tertiary)">Total Needs</div>
         </div>
         <div class="glass-card no-hover" style="padding:12px;text-align:center">
-          <div style="font-size:var(--text-2xl);font-weight:700;color:var(--cyan-400)">12</div>
-          <div style="font-size:10px;color:var(--text-tertiary)">States Covered</div>
+          <div style="font-size:var(--text-2xl);font-weight:700;color:var(--cyan-400)">${needStats.locations}</div>
+          <div style="font-size:10px;color:var(--text-tertiary)">Distinct Locations</div>
         </div>
       </div>
     `;
